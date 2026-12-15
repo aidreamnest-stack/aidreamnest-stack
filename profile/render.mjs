@@ -271,10 +271,14 @@ async function stack(th) {
 }
 
 async function stats(th) {
-  const items = [['Commits', data.commits], ['PRs', data.pullRequests], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos]];
+  // Contributions include private work (GitHub counts it but hides the details), so it leads.
+  const at = data.allTime;
+  const items = at
+    ? [['Contribs', at.contributions], ['Commits', at.commits], ['PRs', data.pullRequests], ['Stars', data.stars], ['Repos', data.repos]]
+    : [['Commits', data.commits], ['PRs', data.pullRequests], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos]];
   const h = 400, base = 336, bh = 16, step = 20, colW = (HALF - 80) / items.length, tw = 56, MAX = 10;
   const max = Math.max(...items.map(([, v]) => v), 1);
-  let b = T(40, 50, [S('$ ', ACCENT, 700), S('git stats', th.sub), S('  · commits: past year', th.sub)], { size: 17, cls: 'fade', delay: 0 });
+  let b = T(40, 50, [S('$ ', ACCENT, 700), S('git stats', th.sub), S(at ? `  · all time, since ${at.since}` : '  · commits: past year', th.sub)], { size: 17, cls: 'fade', delay: 0 });
   items.forEach(([label, v], i) => {
     // Log scale so small numbers still get a visible tower.
     const n = v > 0 ? Math.max(1, Math.round(1 + (MAX - 1) * (Math.log(v + 1) / Math.log(max + 1)))) : 0;

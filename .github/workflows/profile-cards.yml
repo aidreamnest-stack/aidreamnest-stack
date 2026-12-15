@@ -31,6 +31,7 @@ jobs:
         run: node profile/fetch.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
       - name: Render cards
         run: node profile/render.mjs
       - name: Check cards
