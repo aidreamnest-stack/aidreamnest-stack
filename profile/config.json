@@ -1,0 +1,42 @@
+{
+  "username": "aidreamnest-stack",
+  "name": "JASS",
+  "role": "Full stack developer who builds AI tools and cinematic sites",
+  "location": "Punjab, India",
+  "photo": "profile/photo.jpg",
+  "photoCrop": null,
+  "about": [
+    { "message": "building guard rails for AI coding agents", "date": "today" },
+    { "message": "learning AI film making and shot design", "date": "this week" },
+    { "message": "shipped animated SVG cards for this profile", "date": "last month" },
+    { "message": "started writing code for the web", "date": "2024" }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Astro", "icon": "astro" },
+    { "name": "Hono", "icon": "hono" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Cloudflare", "icon": "cloudflare" },
+    { "name": "Workers", "icon": "cloudflareworkers" },
+    { "name": "SQLite", "icon": "sqlite" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Claude", "icon": "claude" },
+    { "name": "GitHub", "icon": "github" }
+  ],
+  "projects": [
+    { "name": "agent-guards", "link": "https://github.com/aidreamnest-stack/agent-guards", "description": "Invariant guards, anti-slop filters and supply-chain sentinels for autonomous AI coding agents.", "language": "JavaScript", "tags": ["ai-agents", "security"] },
+    { "name": "flowauto", "link": "https://github.com/aidreamnest-stack/flowauto", "description": "Automation scripts for everyday workflows.", "language": "JavaScript", "tags": ["automation", "node"] },
+    { "name": "aidreamnest-stack", "link": "https://github.com/aidreamnest-stack/aidreamnest-stack", "description": "This profile: animated SVG cards made of contribution squares.", "language": "JavaScript", "tags": ["svg", "actions"] }
+  ],
+  "links": [
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/aidreamnest-stack" },
+    { "label": "Instagram", "icon": "instagram", "url": "https://instagram.com/" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/" }
+  ]
+}
