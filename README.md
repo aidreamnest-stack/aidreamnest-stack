@@ -12,7 +12,7 @@
 <a href="https://github.com/aidreamnest-stack/aidreamnest-stack"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=6a9a0742"><img src="profile/cards/project-3-light.svg?v=9c512d7a" width="49%" alt="aidreamnest-stack: This profile: animated SVG cards made of contribution squares."></picture></a>
 
 <a href="https://github.com/aidreamnest-stack"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg?v=241cdc8f"><img src="profile/cards/link-1-light.svg?v=3c43f0b2" width="23%" alt="GitHub"></picture></a>
-<a href="https://instagram.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg?v=d7779d0b"><img src="profile/cards/link-2-light.svg?v=0f2cea11" width="23%" alt="Instagram"></picture></a>
-<a href="https://www.linkedin.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg?v=bc21f568"><img src="profile/cards/link-3-light.svg?v=aafe2fff" width="23%" alt="LinkedIn"></picture></a>
+<a href="https://www.instagram.com/clustivearts"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg?v=d7779d0b"><img src="profile/cards/link-2-light.svg?v=0f2cea11" width="23%" alt="Instagram"></picture></a>
+<a href="https://in.linkedin.com/in/jaspalsingh3310"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg?v=bc21f568"><img src="profile/cards/link-3-light.svg?v=aafe2fff" width="23%" alt="LinkedIn"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg?v=675ecff8"><img src="profile/cards/footer-light.svg?v=53c9e35d" width="100%" alt="git push origin main: Everything up-to-date"></picture>
 </p>
