@@ -170,7 +170,7 @@ async function photoLevels() {
   let img = sharp(path).rotate();
   const c = cfg.photoCrop;
   if (c) img = sharp(await img.extract({ left: c.x, top: c.y, width: c.size, height: c.size }).toBuffer());
-  const px = await img.resize(N, N, { fit: 'cover', position: 'attention' }).removeAlpha().raw().toBuffer();
+  const px = await img.resize(N, N, { fit: 'cover', position: 'attention' }).removeAlpha().normalise().linear(1.15, -12).raw().toBuffer();
   const rgb = (i) => [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
   // Background = flood fill from the edges through pixels close to the median edge colour.
   const edge = [];
@@ -188,6 +188,9 @@ async function photoLevels() {
   }
   const lum = Array.from({ length: N * N }, (_, i) => { const [r, g, b] = rgb(i); return 0.2126 * r + 0.7152 * g + 0.0722 * b; });
   const face = lum.filter((_, i) => !bg[i]).sort((a, b) => a - b);
+  // photoColors: 'original' keeps each block's own colour (lightly posterized); otherwise the accent shades.
+  const own = Array.from({ length: N * N }, (_, i) => rgb2hex(rgb(i).map((v) => Math.min(255, Math.round(v / 24) * 24))));
+  if (cfg.photoColors === 'original') return { levels: lum.map(() => 0), own, sample: false };
   if (face.length < 50) return { levels: lum.map((v) => Math.round((v / 255) * 6)), sample: false };
   const lo = face[Math.floor(face.length * 0.04)], hi = face[Math.floor(face.length * 0.96)];
   return { levels: lum.map((v, i) => (bg[i] ? -1 : Math.max(0, Math.min(6, Math.round(((v - lo) / Math.max(1, hi - lo)) * 6))))), sample: false };
@@ -203,11 +206,11 @@ function identicon(N) {
 async function header(th, photo) {
   let b = '';
   const shades = ramp(th.sq.slice(1), 7); // dim -> strong
-  const N = 40, cell = 9, s = 7.4, x0 = 40, y0 = 30;
+  const N = 40, cell = 9, s = 8, x0 = 40, y0 = 30;
   photo.levels.forEach((lv, i) => {
     const x = i % N, y = (i / N) | 0;
     // Light mode: dark features get the strongest shade. Dark mode: bright features do. Either way it reads as a face.
-    const fill = lv < 0 ? th.sq[0] : shades[th.name === 'light' ? 6 - lv : lv];
+    const fill = photo.own ? photo.own[i] : lv < 0 ? th.sq[0] : shades[th.name === 'light' ? 6 - lv : lv];
     b += R(x0 + x * cell, y0 + y * cell, s, s, fill, { rx: 1.6, cls: 'pop', delay: 0.05 + (x + y) * 0.022 });
   });
   if (photo.sample) b += T(x0 + (N * cell) / 2, 408, 'placeholder: add profile/photo.jpg', { size: 11, fill: th.sub, anchor: 'middle' });

@@ -3,8 +3,9 @@
   "name": "JASS",
   "role": "Full stack developer who builds AI tools and cinematic sites",
   "location": "Punjab, India",
-  "photo": "profile/photo.jpg",
-  "photoCrop": null,
+  "photo": "profile/photo.png",
+  "photoColors": "original",
+  "photoCrop": { "x": 95, "y": 45, "size": 330 },
   "about": [
     { "message": "building guard rails for AI coding agents", "date": "today" },
     { "message": "learning AI film making and shot design", "date": "this week" },
