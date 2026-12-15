@@ -87,6 +87,12 @@ const data = {
   languages,
 };
 
+// A private profile can hide the calendar from the Actions token. Empty data would wipe the real cards, so stop instead.
+if (data.totalContributions === 0 && allTime.contributions === 0) {
+  console.error('GitHub returned no contributions (profile private?). Add a PROFILE_TOKEN secret. Keeping the old cards.');
+  process.exit(1);
+}
+
 await mkdir(join(here, 'data'), { recursive: true });
 await writeFile(join(here, 'data', 'github.json'), JSON.stringify(data, null, 2));
 console.log(`Saved data for ${config.username}: ${data.totalContributions} contributions this year, ${allTime.contributions} all time (${allTime.commits} public commits), ${data.repos} repos.`);
